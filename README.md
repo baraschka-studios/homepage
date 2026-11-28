@@ -17,4 +17,9 @@ Then open http://127.0.0.1:8765. Serve it over http: the pen sounds don't load f
 - `img/` - in-game frames used on the boards
 - `audio/` - pen and paper sounds, origins in `audio/SOURCES.md`
 - `PRODUCT.md` - what the site is for and which facts it may state
+- `404.html` - page for unknown addresses
+- `og-image.jpg`, `favicon.svg`, `*.png` icons, `site.webmanifest` - link previews and icons
+- `robots.txt`, `sitemap.xml` - for search engines; update `lastmod` in the sitemap after real content changes
 - `.impeccable/` - design direction for the page
+
+Live at https://baraschka.studio (GitHub Pages from `main`, custom domain in `CNAME`).

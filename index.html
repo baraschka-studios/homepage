@@ -3,14 +3,100 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Baraschka Studios</title>
-<meta name="description" content="Baraschka Studios is an independent studio making cooperative multiplayer games. Now making Crop Chop.">
+<title>Baraschka Studios: co-op games made by hand</title>
+<meta name="description" content="Baraschka Studios is a small independent studio making cooperative multiplayer games. Now making Crop Chop, a co-op farming game for 1 to 4 players, coming to Steam.">
+<link rel="canonical" href="https://baraschka.studio/">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="Baraschka Studios">
+<meta name="theme-color" content="#b59f78">
+<meta name="color-scheme" content="light">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Baraschka Studios">
+<meta property="og:url" content="https://baraschka.studio/">
+<meta property="og:title" content="Baraschka Studios: co-op games made by hand">
+<meta property="og:description" content="Baraschka Studios is a small independent studio making cooperative multiplayer games. Now making Crop Chop, a co-op farming game for 1 to 4 players, coming to Steam.">
+<meta property="og:image" content="https://baraschka.studio/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Baraschka Studios notice board: a kraft wall with a pinned photo of a red shed in foggy pines, ballpoint notes and Steam and Discord cards.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Baraschka Studios: co-op games made by hand">
+<meta name="twitter:description" content="Baraschka Studios is a small independent studio making cooperative multiplayer games. Now making Crop Chop, a co-op farming game for 1 to 4 players, coming to Steam.">
+<meta name="twitter:image" content="https://baraschka.studio/og-image.jpg">
+
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-48.png" type="image/png" sizes="48x48">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preload" as="image" href="img/shed-wide.jpg" fetchpriority="high">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@800&family=Barlow+Semi+Condensed:wght@500;600;700&family=Nanum+Pen+Script&family=Martian+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://baraschka.studio/#studio",
+      "name": "Baraschka Studios",
+      "url": "https://baraschka.studio/",
+      "logo": "https://baraschka.studio/icon-512.png",
+      "description": "Independent studio making cooperative multiplayer games.",
+      "sameAs": [
+        "https://www.youtube.com/@BaraschkaStudios",
+        "https://www.instagram.com/baraschkastudios/",
+        "https://www.tiktok.com/@baraschkastudio",
+        "https://discord.gg/ah8St8uUeu"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://baraschka.studio/#website",
+      "url": "https://baraschka.studio/",
+      "name": "Baraschka Studios",
+      "inLanguage": "en",
+      "publisher": {
+        "@id": "https://baraschka.studio/#studio"
+      }
+    },
+    {
+      "@type": "VideoGame",
+      "@id": "https://baraschka.studio/#crop-chop",
+      "name": "Crop Chop",
+      "url": "https://baraschka.studio/#crop-chop",
+      "description": "A cooperative farming game for 1 to 4 players, in a world that has quietly gone wrong. In development.",
+      "genre": [
+        "Farming",
+        "Co-op",
+        "Multiplayer"
+      ],
+      "playMode": [
+        "CoOp",
+        "MultiPlayer",
+        "SinglePlayer"
+      ],
+      "numberOfPlayers": {
+        "@type": "QuantitativeValue",
+        "minValue": 1,
+        "maxValue": 4
+      },
+      "gamePlatform": "PC",
+      "image": "https://baraschka.studio/img/shed-wide.jpg",
+      "author": {
+        "@id": "https://baraschka.studio/#studio"
+      },
+      "publisher": {
+        "@id": "https://baraschka.studio/#studio"
+      }
+    }
+  ]
+}
+</script>
 <style>
 :root {
     --kraft: #b59f78;
@@ -759,7 +845,7 @@ h1, h2, h3 { margin: 0; }
                 <span class="tape" style="left:-26px;top:10px;rotate:-38deg"></span>
                 <span class="tape" style="right:-28px;top:12px;rotate:36deg"></span>
                 <div class="shot" id="home-shot">
-                    <img src="img/shed-wide.jpg" alt="Crop Chop: a small red shed behind a rough wooden fence, pines and a fogged-in hill under a grey sky." width="1080" height="756">
+                    <img src="img/shed-wide.jpg" fetchpriority="high" alt="Crop Chop: a small red shed behind a rough wooden fence, pines and a fogged-in hill under a grey sky." width="1080" height="756">
                     <p class="hand home-shed-note" id="home-shed-note" data-write>home, sort of</p>
                 </div>
                 <figcaption><span class="hand" id="home-caption" data-write>Crop Chop, dev build</span></figcaption>
