@@ -1,0 +1,85 @@
+{
+  "title": "Choose the visual world for the Baraschka Studios site",
+  "question": "Paper, a drawing pen and a game-menu nav are fixed by your brief. The roll picked which paper object the site is. Keep it, take the alternate, or re-roll.",
+  "options": [
+    {
+      "id": "assigned",
+      "label": "The Barn Notice Board",
+      "kicker": "THE ROLL",
+      "lineage": "the notice board and photo wall in the Crop Chop barn",
+      "thesis": "The site is one huge sheet of kraft paper pinned to a barn wall; a ballpoint draws, circles and links everything on it while you watch.",
+      "palette": ["#B59F78", "#DCD8CC", "#1F1C18", "#2B3F8C", "#B23A2A"],
+      "materials": ["kraft wall paper", "index cards and photo prints", "masking tape, push pins", "ballpoint and grease pencil"],
+      "viewport": "Full-screen kraft sheet: the pen hand-letters BARASCHKA STUDIOS, circles a pinned Crop Chop print and draws an arrow to two index cards, WISHLIST ON STEAM and JOIN THE DISCORD. Pinned tab cards along the top are the menu.",
+      "risk": "Can tip into scrapbook clutter if every card is crooked; needs a strict pin grid to stay readable.",
+      "raised": [
+        {"from": "challenger-sign-river", "raise": "One continuous pen line runs the whole site, section to section, as the single thread you follow."},
+        {"from": "challenger-split-flap", "raise": "Pins sit on a fixed grid: menu cards never move, only their ink changes when chosen."},
+        {"from": "challenger-cloud-quarry", "raise": "A tally of strokes in the corner counts the boards you've seen, the game's own uneasy tally marks."}
+      ]
+    },
+    {
+      "id": "model-pick",
+      "label": "Field Survey Sketchbook",
+      "kicker": "IMPECCABLE’S PICK",
+      "lineage": "hand-surveyed maps and field notebooks",
+      "thesis": "The site is a surveyor's sketchbook of the valley; the pen maps it as you travel, and the menu is the map itself.",
+      "palette": ["#E3E1D6", "#4A4A48", "#6F7454", "#A8432F"],
+      "materials": ["grid survey paper", "graphite and fine liner", "contour lines", "pencil notes in margins"],
+      "viewport": "A full-screen map page: the pen draws contour lines, a road and a farm plot, then writes the studio name in the map's title block; locations on the map are the menu.",
+      "risk": "A hand-drawn map is a familiar game-site move; it lands on craft, not surprise."
+    },
+    {
+      "id": "challenger-sign-river",
+      "label": "Roadside Sign River",
+      "verdict": "declined",
+      "lineage": "night-market sign families",
+      "thesis": "A road of hand-painted signs leads through districts of the site.",
+      "palette": ["#E0A43A", "#16181A", "#2E5C8A", "#B23A2A"],
+      "materials": ["painted boards", "marker on cardboard"],
+      "viewport": "A dark road at dusk with hand-lettered signs pointing to games, studio, contact.",
+      "case": "Fuses to the game's Salvage signs, but boards aren't paper and the brief pins paper.",
+      "kept": "One shared order across the whole page: the continuous pen line.",
+      "risk": "Becomes the game's own UI rather than the studio's paper.",
+      "hero": "https://impeccable.style/worlds/cards/wayfinding-cartography-signage-night-market-sign-river-hero.webp"
+    },
+    {
+      "id": "challenger-split-flap",
+      "label": "Split-Flap Board",
+      "verdict": "declined",
+      "lineage": "rail departure boards",
+      "thesis": "Games and news as rows on a departure board.",
+      "palette": ["#111111", "#F2F2F2", "#E2A336"],
+      "materials": ["matte flaps", "steel frame"],
+      "viewport": "A clacking board listing Crop Chop as the next departure.",
+      "case": "Not paper, not hand-made; players don't see a studio in it.",
+      "kept": "The fixed grid where only the content changes.",
+      "risk": "Cold and mechanical next to a hand-made game."
+    },
+    {
+      "id": "challenger-cloud-quarry",
+      "label": "Cloud Quarry",
+      "verdict": "declined",
+      "lineage": "surreal weather quarry",
+      "thesis": "Sections cut as blocks from a cliff of weather.",
+      "palette": ["#F4F4F2", "#7FA6C9", "#6B6E73"],
+      "materials": ["cut cloud blocks", "stencil tally boards"],
+      "viewport": "A grey cloud cliff with the studio name cut into it.",
+      "case": "Pretty but unrelated to the studio or the game.",
+      "kept": "Tally-board counting as a progress signal.",
+      "risk": "Pure mood, no product."
+    }
+  ],
+  "reroll": {"registers": ["safer", "bolder"]},
+  "buildPath": {"value": "code"},
+  "canon": true,
+  "canonCard": {
+    "label": "The indie studio standard",
+    "thesis": "Full-bleed key art, logo, trailer, wishlist button, screenshot grid, studio blurb.",
+    "palette": ["#121212", "#F2F2F2", "#C94A2C"],
+    "materials": ["key art", "in-engine screenshots", "dark panels"],
+    "viewport": "Crop Chop key art filling the screen, logo and Steam button over it.",
+    "risk": "Looks like every other studio site; no paper, no pen."
+  },
+  "steer": true
+}

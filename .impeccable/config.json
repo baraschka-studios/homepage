@@ -1,0 +1,44 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-27T17:14:04.227Z",
+        "reason": "agent: .shot is the photo inside a print; the print's white border is the inset"
+      },
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-27T17:14:04.399Z",
+        "reason": "agent: hidden state of the placeholder toast, shown on click"
+      },
+      {
+        "rule": "clipped-overflow-container",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-27T17:14:04.561Z",
+        "reason": "agent: overflow-x clip on html stops tilted tape and the thread causing sideways scroll"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-11-27T17:14:09.976Z",
+        "reason": "agent: the stripes are index-card and notebook ruling, the paper itself"
+      }
+    ]
+  }
+}

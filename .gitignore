@@ -1,0 +1,31 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*~
+.vscode/
+.idea/
+
+# Node (local capture tooling)
+node_modules/
+npm-debug.log*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+
+# Impeccable design tooling: keep the direction (brief, direction.json, surfaces/, config.json),
+# drop working files, screenshots, backups and the local scripts
+.impeccable/questions/
+.impeccable/review/
+.impeccable/frames/
+.impeccable/tools/
+.impeccable/hook.cache.json
+.impeccable/*.out
+.impeccable/*.log
+.impeccable/index.before-*.html
+
+# Old October mockup and unused frames, kept locally only
+_archive/
