@@ -818,7 +818,7 @@ h1, h2, h3 { margin: 0; }
         </ul>
     </nav>
     <div class="menu-actions">
-        <button class="mini-cta sound-toggle" type="button" id="sound-toggle" aria-pressed="false" style="--tilt:-.8deg"><span class="card-bg card"></span><span class="pin"><svg><use href="#pin-steel"/></svg></span><svg class="speaker" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z"/><path class="wave" d="M16 9 C17.5 10.5 17.5 13.5 16 15 M18.5 6.5 C21.5 9.5 21.5 14.5 18.5 17.5"/><path class="mute" d="M16 9 L21 15 M21 9 L16 15"/></svg><span id="sound-label">Sound off</span></button>
+        <button class="mini-cta sound-toggle" type="button" id="sound-toggle" aria-pressed="true" style="--tilt:-.8deg"><span class="card-bg card"></span><span class="pin"><svg><use href="#pin-steel"/></svg></span><svg class="speaker" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9 H8 L13 5 V19 L8 15 H4 Z"/><path class="wave" d="M16 9 C17.5 10.5 17.5 13.5 16 15 M18.5 6.5 C21.5 9.5 21.5 14.5 18.5 17.5"/><path class="mute" d="M16 9 L21 15 M21 9 L16 15"/></svg><span id="sound-label">Sound on</span></button>
         <a class="mini-cta mini-cta--steam" href="#" data-placeholder="steam" style="--tilt:1deg"><span class="card-bg card index-card"></span><span class="pin"><svg><use href="#pin-red"/></svg></span>Wishlist</a>
         <a class="mini-cta mini-cta--discord" href="https://discord.gg/ah8St8uUeu" target="_blank" rel="noopener" style="--tilt:-1.4deg"><span class="card-bg card index-card"></span><span class="pin"><svg><use href="#pin-red"/></svg></span>Discord</a>
     </div>
@@ -1124,7 +1124,9 @@ h1, h2, h3 { margin: 0; }
         const buffers = {}, last = {};
         const btn = document.getElementById("sound-toggle"), label = document.getElementById("sound-label");
         const live = () => !!ctx && ctx.state === "running" && wanted;
-        const show = () => { btn.setAttribute("aria-pressed", live()); label.textContent = live() ? "Sound on" : "Sound off"; };
+        // The toggle shows the visitor's choice (on unless they turned it off), even while the browser still waits
+        // for a first click or key press before it lets audio start.
+        const show = () => { btn.setAttribute("aria-pressed", wanted); label.textContent = wanted ? "Sound on" : "Sound off"; };
 
         function boot() {
             if (ctx || !Ctx) return;
@@ -1198,15 +1200,19 @@ h1, h2, h3 { margin: 0; }
             if (buf) voice(buf, ctx.currentTime + .005, 0, buf.duration, LEVEL[kind], panFor(x ?? innerWidth / 2), .96 + Math.random() * .08);
         }
 
-        // Browsers only start audio after a click or key press.
+        // Sound is on by default. Browsers only let it start after a click, tap or key press (some allow it
+        // straight away on sites people visit often), so try now and again on the first such gesture.
+        const GESTURES = ["pointerdown", "pointerup", "mousedown", "click", "touchend", "keydown"];
         const unlock = e => {
-            if (e.target.closest && e.target.closest("#sound-toggle")) return;
+            if (e && e.target.closest && e.target.closest("#sound-toggle")) return;
             boot();
-            if (ctx && wanted && ctx.state !== "running") ctx.resume().then(show);
+            if (ctx && wanted && ctx.state !== "running") ctx.resume().catch(() => {});
+            if (ctx && ctx.state === "running") GESTURES.forEach(ev => removeEventListener(ev, unlock, true));
         };
-        ["pointerdown", "keydown", "touchstart"].forEach(ev => addEventListener(ev, unlock, { passive: true }));
+        GESTURES.forEach(ev => addEventListener(ev, unlock, { capture: true, passive: true }));
+        if (wanted) unlock();
         btn.addEventListener("click", () => {
-            const wasOn = live();
+            const wasOn = wanted;
             boot();
             wanted = !wasOn;
             localStorage.setItem("bs.sound", wanted ? "on" : "off");
